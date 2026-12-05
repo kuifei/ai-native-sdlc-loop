@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI-native SDLC loop"
+  short_description: "Build tested changes and steward pull requests"
+  default_prompt: "Use $ai-native-sdlc-loop to implement the requested change and report the checks you ran."

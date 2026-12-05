@@ -7,12 +7,23 @@ description: Guide a coding change from a reproducible bug or feature request to
 
 Use English by default. Follow the user's language preference, including Chinese, and keep commands and identifiers intact.
 
+## Eight operating rules
+
+1. **Understand before implementing.** Trace the current behavior through the user's entry point.
+2. **Define acceptance criteria.** Say what someone can observe when the task succeeds.
+3. **Make small, focused changes.** Keep the diff tied to those criteria.
+4. **Test and iterate.** Run the relevant check and record its actual outcome.
+5. **Enforce security boundaries.** Use the minimum permissions and respect approval gates.
+6. **Own the PR lifecycle.** When delivery is requested, follow checks and review to the agreed stopping point.
+7. **Escalate instead of looping indefinitely.** Allow at most three retries per underlying issue. Stop earlier when the next step needs a person.
+8. **Learn from recurring failures.** Turn a demonstrated gap into a focused regression check or a proposed improvement.
+
 ## Choose a mode
 
 | Mode | Start here when | First move |
 | --- | --- | --- |
 | FAST | A small, low-risk change has a clear expected result | Reproduce the bug or identify one observable acceptance check. |
-| STANDARD | A feature crosses components, has unclear behavior, or affects a trust boundary | State the acceptance criteria, affected boundaries, and a short test plan. Resolve consequential ambiguity with the user. |
+| STANDARD | A feature needs planned implementation or PR delivery, or a change affects a trust boundary | State the acceptance criteria, affected boundaries, and a short test plan. Resolve consequential ambiguity with the user. |
 | STEWARD | The user identifies an existing pull request for follow-up | Confirm the repository, PR, head commit, required checks, and unresolved feedback. |
 
 If a FAST fix turns out to affect permissions, data integrity, or several components, explain what changed and use STANDARD depth. A mode describes the work and grants no permissions.
@@ -40,3 +51,10 @@ When a failure reveals a repeatable gap, identify its cause and the smallest pre
 - Close with the change, the actual command or CI job, its observed outcome, and any remaining gap. Identify the tested revision for PR work. If a check could not run, give the reason and mark the behavior unverified.
 
 See [worked examples](references/examples.md) for three sample requests and the evidence each calls for.
+
+## On-demand guides
+
+- For feature planning, acceptance checks, or learning after delivery, use the [development workflow](references/development-workflow.md).
+- When a change affects data, credentials, permissions, or a release, consult the [security guardrails](references/security-guardrails.md).
+- For an existing PR or an authorized STANDARD delivery, use the [PR stewardship guide](references/pr-stewardship.md) through the agreed stopping point.
+- For attribution and design rationale, consult the [three sources](references/sources.md).
