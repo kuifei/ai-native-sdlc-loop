@@ -44,11 +44,25 @@ Security and governance apply across all three loops. Use the project's existing
 
 ## 4. Execution modes
 
-| Mode | Use it when | Example request |
-| --- | --- | --- |
-| FAST | A small, low-risk change has a clear check. | “Fix the stale subtotal after I remove the last item from the cart.” |
-| STANDARD | A feature needs planning, implementation, tests, and optionally PR delivery. | “Add a completed-items filter to the todo app. Open a PR and follow its required checks.” |
-| STEWARD | An existing PR needs CI or review follow-up. | “Investigate the failing check on PR #42 and prepare a local fix.” |
+In Codex, name the skill and mode at the start of your request. Include the outcome you want and where the agent should stop. Copy any of these prompts:
+
+```text
+Use $ai-native-sdlc-loop in FAST mode. Fix the todo app so it rejects blank titles. Run a regression test and keep the changes local.
+```
+
+```text
+Use $ai-native-sdlc-loop in STANDARD mode. Add a completed-items filter to the todo app. Define acceptance criteria, implement the feature, run the tests, and open a PR.
+```
+
+```text
+Use $ai-native-sdlc-loop in STEWARD mode to follow PR #1. Address the review comments and push fixes. Once GitHub Actions passes for the latest PR commit, reply in the original review thread and leave the PR open for me to merge.
+```
+
+To let the agent choose automatically, name the skill and describe the task without a mode. It selects FAST for a small, low-risk fix, STANDARD for feature development, or STEWARD for follow-up on an existing PR. Specify any limits on remote actions in either case.
+
+```text
+Use $ai-native-sdlc-loop to investigate the failing CI check on PR #42. Report the cause and keep any fix local.
+```
 
 A task can cross loops. STANDARD can take a feature through development and into PR stewardship. Risk determines the depth of checks in every mode.
 
