@@ -13,9 +13,15 @@ mkdir -p .agents/skills
 git clone https://github.com/kuifei/ai-native-sdlc-loop.git .agents/skills/ai-native-sdlc-loop
 ```
 
+要启用三个短指令，请在同一项目根目录执行下面的命令。如果已安装旧版，先运行 `git -C .agents/skills/ai-native-sdlc-loop pull --ff-only` 更新。
+
+```sh
+cp -R .agents/skills/ai-native-sdlc-loop/shortcuts/sdlc-loop-* .agents/skills/
+```
+
 在该项目中新开一个会话，输入：
 
-> 使用 $ai-native-sdlc-loop 的 FAST 模式，修复购物车小计错误，告诉我运行了哪个测试以及实际结果。
+> $sdlc-loop-fast 修复购物车小计错误，告诉我运行了哪个测试以及实际结果。
 
 其他兼容智能体请使用各自文档指定的技能目录和调用方式。临时使用时，也可让智能体直接读取本地副本中的 [SKILL.md](SKILL.md)。默认使用英语，支持中文交互。[三个场景示例](references/examples.md)说明了应收集哪些证据。
 
@@ -44,18 +50,18 @@ git clone https://github.com/kuifei/ai-native-sdlc-loop.git .agents/skills/ai-na
 
 ## 4. 执行模式
 
-在 Codex 中，可以在请求开头写明技能名和模式，再说明要做什么、做到哪一步。下面三条指令可以直接复制：
+在 Codex 中，可以在请求开头写上对应模式的短指令，再说明要做什么、做到哪一步。下面三条指令可以直接复制：
 
 ```text
-使用 $ai-native-sdlc-loop 的 FAST 模式。修复待办应用可以保存空白标题的问题，运行回归测试，改动保留在本地。
+$sdlc-loop-fast 修复待办应用可以保存空白标题的问题，运行回归测试，改动保留在本地。
 ```
 
 ```text
-使用 $ai-native-sdlc-loop 的 STANDARD 模式。给待办应用添加“只看已完成”筛选。先列出验收条件，再实现并测试，最后开 PR。
+$sdlc-loop-standard 给待办应用添加“只看已完成”筛选。先列出验收条件，再实现并测试，最后开 PR。
 ```
 
 ```text
-使用 $ai-native-sdlc-loop 的 STEWARD 模式跟进 PR #1。处理审查意见，允许推送修复。确认 GitHub Actions 通过且对应 PR 最新提交后，在原评论下回复，保留 PR 待我合并。
+$sdlc-loop-steward 跟进 PR #1。处理审查意见，允许推送修复。确认 GitHub Actions 通过且对应 PR 最新提交后，在原评论下回复，保留 PR 待我合并。
 ```
 
 也可以只写技能名和任务，省略模式名。智能体会按任务自动选择：低风险的小修复用 FAST，功能开发用 STANDARD，跟进已有 PR 用 STEWARD。无论是否指定模式，都可以写清允许哪些远程操作。

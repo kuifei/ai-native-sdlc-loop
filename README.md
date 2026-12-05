@@ -13,9 +13,15 @@ mkdir -p .agents/skills
 git clone https://github.com/kuifei/ai-native-sdlc-loop.git .agents/skills/ai-native-sdlc-loop
 ```
 
+To enable the three shortcuts, run this from the same project root. For an existing installation, update the clone first with `git -C .agents/skills/ai-native-sdlc-loop pull --ff-only`.
+
+```sh
+cp -R .agents/skills/ai-native-sdlc-loop/shortcuts/sdlc-loop-* .agents/skills/
+```
+
 Start a new agent session in that project and ask:
 
-> Use $ai-native-sdlc-loop in FAST mode. Fix the shopping cart subtotal bug and show the test you ran.
+> $sdlc-loop-fast Fix the shopping cart subtotal bug and show the test you ran.
 
 For another compatible agent, use its documented skills directory and invocation syntax. For one-off use, point the agent at [SKILL.md](SKILL.md) in a local checkout. Instructions default to English and follow requests in Chinese. See the [worked examples](references/examples.md) for expected evidence.
 
@@ -44,18 +50,18 @@ Security and governance apply across all three loops. Use the project's existing
 
 ## 4. Execution modes
 
-In Codex, name the skill and mode at the start of your request. Include the outcome you want and where the agent should stop. Copy any of these prompts:
+In Codex, start your request with the shortcut for the mode you want. Include the outcome you want and where the agent should stop. Copy any of these prompts:
 
 ```text
-Use $ai-native-sdlc-loop in FAST mode. Fix the todo app so it rejects blank titles. Run a regression test and keep the changes local.
+$sdlc-loop-fast Fix the todo app so it rejects blank titles. Run a regression test and keep the changes local.
 ```
 
 ```text
-Use $ai-native-sdlc-loop in STANDARD mode. Add a completed-items filter to the todo app. Define acceptance criteria, implement the feature, run the tests, and open a PR.
+$sdlc-loop-standard Add a completed-items filter to the todo app. Define acceptance criteria, implement the feature, run the tests, and open a PR.
 ```
 
 ```text
-Use $ai-native-sdlc-loop in STEWARD mode to follow PR #1. Address the review comments and push fixes. Once GitHub Actions passes for the latest PR commit, reply in the original review thread and leave the PR open for me to merge.
+$sdlc-loop-steward Follow PR #1. Address the review comments and push fixes. Once GitHub Actions passes for the latest PR commit, reply in the original review thread and leave the PR open for me to merge.
 ```
 
 To let the agent choose automatically, name the skill and describe the task without a mode. It selects FAST for a small, low-risk fix, STANDARD for feature development, or STEWARD for follow-up on an existing PR. Specify any limits on remote actions in either case.
