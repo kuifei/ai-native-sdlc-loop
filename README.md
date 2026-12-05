@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-A small set of instructions for coding agents that fix bugs, build features, and follow up on pull requests. Give the agent a task and a stopping point. It chooses checks that fit the risk and reports what actually ran.
+A small set of instructions for coding agents that fix bugs, build features, and follow up on pull requests. Give the agent a task and a stopping point. It chooses checks that fit the risk and reports what actually ran. This project draws on three Anthropic publications.
 
 ## 1. Install and use
 
